@@ -1,0 +1,35 @@
+#ifndef DISTANCEMETRIC_H
+#define DISTANCEMETRIC_H
+#include <vector>
+using namespace std;
+
+class DistanceMetric{
+public:
+    virtual double calculate(
+        const vector<double>& a,
+        const vector<double>& b
+    ) const = 0;
+};
+
+class L2Distance : public DistanceMetric{
+public:
+    double calculate(
+        const vector<double>& a,
+        const vector<double>& b
+    )const override;
+};
+
+class CosineDistance : public DistanceMetric{
+public:
+    double calculate(
+        const vector<double>& a,
+        const vector<double>& b
+    ) const override;
+};
+
+class DotProduct : public DistanceMetric{
+public:
+    double calculate(const vector<double>& a, const vector<double>& b) const override;
+};
+
+#endif
