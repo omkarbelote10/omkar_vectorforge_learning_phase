@@ -45,7 +45,7 @@ double CosineDistance::calculate(const vector<double>& a, const vector<double>& 
     return 1.0 - cosine_similarity;
 }
 
-double DotProduct::calculate(const vector<double>& a, const vector<double>& b) const{
+double DotDistance::calculate(const vector<double>& a, const vector<double>& b) const{
     if(a.size() != b.size()){
         throw invalid_argument("Dimensions didnt match");
     }

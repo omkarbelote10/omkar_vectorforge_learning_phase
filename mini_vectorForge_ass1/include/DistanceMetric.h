@@ -29,7 +29,7 @@ public:
     ) const override;
 };
 
-class DotProduct : public DistanceMetric{
+class DotDistance : public DistanceMetric{
 public:
     double calculate(const vector<double>& a, const vector<double>& b) const override;
 };

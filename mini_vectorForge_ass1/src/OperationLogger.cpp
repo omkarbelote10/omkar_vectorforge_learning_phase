@@ -4,7 +4,7 @@ using namespace std;
 #include<stdexcept>
 #include<sstream>
 
-OperationLogger::OperationLogger(const string& filename): file(filename), filename(filename), sequenceNo(0){
+OperationLogger::OperationLogger(const string& filename): file(filename), sequenceNo(0), filename(filename){
     if(!file){
         throw runtime_error("could not open log file");
     }
@@ -21,10 +21,10 @@ OperationLogger::OperationLogger(const string& filename): file(filename), filena
 }
 
 void OperationLogger::logInsert(int id, const vector<double>& values){
-    file << id << " INSERT ";
+    file << ++sequenceNo << " INSERT " << id;
 
     for(size_t i = 0; i < values.size(); i++){
-        file << values[i] << " ";
+        file <<" "<< values[i];
     }
 
     file << endl;
@@ -35,7 +35,7 @@ void OperationLogger::logInsert(int id, const vector<double>& values){
 }
 
 void OperationLogger::logDelete(int id){
-    file << id << " DELETE " << endl;
+    file << ++sequenceNo << " DELETE " << id << endl;
 
     if(!file){
         throw runtime_error("Failed to to write delete log");

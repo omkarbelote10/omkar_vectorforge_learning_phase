@@ -19,7 +19,9 @@ class SearchAlgorithm{
         const VectorStore& store,
         const DistanceMetric& metric,
         int k
-        ) const ; 
+        ) const = 0;
+
+    virtual ~SearchAlgorithm() = default;
 };
 
 
