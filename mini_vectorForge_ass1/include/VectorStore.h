@@ -18,6 +18,10 @@ public:
 
     int size()const;
 
+    const unordered_map<int, Vector>& getAll() const;
+
+    int getDimensions()const;
+
 };
 
 

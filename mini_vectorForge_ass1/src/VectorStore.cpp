@@ -38,3 +38,11 @@ const Vector* VectorStore::find(int id) const{
 int VectorStore::size()const{
     return static_cast<int>(vectors.size());
 }
+
+const unordered_map<int, Vector>& VectorStore::getAll() const {
+    return vectors;
+}
+
+int VectorStore::getDimensions()const{
+    return dimensions;
+}

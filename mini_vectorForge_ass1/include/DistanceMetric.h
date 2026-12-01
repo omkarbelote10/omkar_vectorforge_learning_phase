@@ -9,6 +9,8 @@ public:
         const vector<double>& a,
         const vector<double>& b
     ) const = 0;
+
+    virtual ~DistanceMetric() = default;
 };
 
 class L2Distance : public DistanceMetric{
