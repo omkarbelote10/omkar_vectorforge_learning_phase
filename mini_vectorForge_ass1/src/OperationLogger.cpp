@@ -4,7 +4,7 @@ using namespace std;
 #include<stdexcept>
 #include<sstream>
 
-OperationLogger::OperationLogger(const string& filename): file(filename), sequenceNo(0), filename(filename){
+OperationLogger::OperationLogger(const string& filename): sequenceNo(0), filename(filename){
     if(!file){
         throw runtime_error("could not open log file");
     }
@@ -17,6 +17,14 @@ OperationLogger::OperationLogger(const string& filename): file(filename), sequen
         if(seq > this->sequenceNo){
             this->sequenceNo = seq;
         }
+    }
+
+    input.close();
+
+    file.open(filename, ios::app);
+
+    if (!file.is_open()) {
+        throw runtime_error("Could not open log file");
     }
 }
 
