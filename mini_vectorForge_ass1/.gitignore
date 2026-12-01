@@ -1,0 +1,4 @@
+*.exe
+*.o
+vectors.log
+recovery_test.log
