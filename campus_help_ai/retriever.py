@@ -172,14 +172,14 @@ class Retriever():
         self.texts = [chunk.page_content for chunk in self.chunks]
         print(f"Total Chunks Created: {len(self.chunks)}")
 
-    def keyword_search(self, query, k):
+    def keyword_search(self, query, k = 3):
         return self.bm25.search(query, k)
 
-    def semantic_search(self, query, k):
+    def semantic_search(self, query, k = 3):
         return self.chromadb_store.search(query, k, self.embedding_manager)
 
 
-    def hybrid_search(self, query, k):
+    def hybrid_search(self, query, k = 3):
         keyword_results = self.keyword_search(query, k)
         semantic_results = self.semantic_search(query, k)
 
@@ -223,7 +223,7 @@ retriever = Retriever()
 questions = {
     "Q1 - Exact Match": "What is course code CS100 ?",
     "Q2 - Conceptual": "Which language is used for instuction in academic course ?",
-    "Q3 - Mixed": "If a student has attendance below the required minimum and receives an FA grade, what steps must they take to complete the course, and how does this affect their academic record?",
+    "Q3 - Mixed": "If a student has attendance below the required minimum and receives an FA grade, what steps must they take to complete the course ?",
     "Q4 - Standard Factual": "How many minimum teaching days a semester should have ?"
 }
 

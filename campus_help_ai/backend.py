@@ -54,7 +54,7 @@ def ask_question(request : AskRequest):
     if mode == "none":
         prompt = f"""
 You are camous help ai assistant
-Answer following question clearly and accurately.
+Answer following question concisely and accurately.
 
 STUDENT QUESTION:
 {query}
