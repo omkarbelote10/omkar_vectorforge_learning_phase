@@ -77,7 +77,7 @@ The following table summarizes the observations from the four Stage 2 test queri
 
 ### Retrieved source chunks
 
-![Retrieved source chunks](screenshots/Screenshot_2.jpg)
+![Retrieved source chunks](screenshots/screenshot_2.jpg)
 
 
 ## Tech stack
